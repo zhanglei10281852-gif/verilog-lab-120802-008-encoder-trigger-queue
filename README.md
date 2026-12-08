@@ -2,7 +2,7 @@
 
 台架同时记录两路相位、绝对参考和申请。光学接口上的确认记录与坐标线独立。 采集记录为本地合成数据。回放时钟周期为 `clk` 10 ns。
 
-`a/b` 正向序列为 00、01、11、10、00。`reference_valid` 携带绝对位置和代号，在与 `index_pulse` 都出现后构成参考。`start_pos/end_pos` 为申请的区间，`reverse` 指定进入方向。`opt_ack` 是光学头独立确认，`cancel` 与 `ticket` 用于主动取消，`take` 是主机许可。
+`a/b` 正向序列为 00、01、11、10、00。`reference_valid` 携带绝对位置和代号，在与 `index_pulse` 都出现后构成参考。`start_pos/end_pos` 为申请的区间，`reverse` 指定进入方向。`opt_ack` 是光学头独立确认，`cancel` 与 `ticket` 用于主动取消，`take` 是主机许可。 `prefer_normal` 在发生冲突时给出台架本次需要先保普通窗口的意图。
 
 ## 记录格式
 
@@ -29,6 +29,7 @@
 | `opt_ack` | 1 |
 | `cancel` | 1 |
 | `take` | 1 |
+| `prefer_normal` | 1 |
 
 ## 离线运行
 
